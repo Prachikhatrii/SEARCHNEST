@@ -137,8 +137,8 @@ The CSV file should be placed in the project directory alongside `main.py`.
 
 Computer Engineering Student | Software Development Enthusiast
 
-GitHub: [Prachiiiiiiii](https://github.com/Prachiiiiiiii)
+GitHub: [Prachikhatrii](https://github.com/Prachikhatrii)
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+If you find this project interesting, consider giving the repository a star!

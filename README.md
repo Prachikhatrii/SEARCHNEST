@@ -82,7 +82,7 @@ SEARCHNEST/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Prachiiiiiiii/SEARCHNEST.git
+git clone https://github.com/Prachikhatrii/SEARCHNEST.git
 ```
 
 ### 2. Navigate to the Project Directory

@@ -1,0 +1,6 @@
+pandas
+txtai
+sentence-transformers
+sounddevice
+numpy
+SpeechRecognition

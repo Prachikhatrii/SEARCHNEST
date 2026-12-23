@@ -7,7 +7,8 @@ Unlike traditional keyword-based search, SEARCHNEST uses semantic search to unde
 ## Application Preview
 
 ### Main Application
-![SEARCHNEST Main Application](./Screenshots/searchnest.png)
+![SEARCHNEST Main Application](./Screenshots/application.png)
+![SEARCHNEST Working Application](./Screenshots/searchnest.png).
 
 ## Features
 

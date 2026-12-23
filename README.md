@@ -1,72 +1,143 @@
 # SEARCHNEST – AI-Powered Semantic Search Application
 
-SEARCHNEST is a Python-based desktop application that uses AI-powered semantic search to find relevant product categories based on natural language queries.
+SEARCHNEST is a Python-based desktop application that uses Artificial Intelligence (AI) and Natural Language Processing (NLP) to find relevant product categories based on the meaning and context of user search queries.
+
+Unlike traditional keyword-based search, SEARCHNEST uses semantic search to understand the intent behind a query and retrieve relevant results.
+
+## Application Preview
+
+### Main Application
+![SEARCHNEST Application](screenshots/searchnest.png)
 
 ## Features
 
-- **Semantic Search:** Finds relevant categories based on the meaning of a query.
+- **AI-Powered Semantic Search:** Retrieves relevant categories based on the meaning of search queries rather than exact keyword matching.
 - **Voice Search:** Allows users to search using voice input.
-- **Autocomplete:** Provides category suggestions while typing.
-- **Top 5 Results:** Displays the five most relevant search results.
-- **Desktop Interface:** Built using Tkinter with a simple, interactive interface.
+- **Autocomplete Suggestions:** Displays relevant category suggestions while typing.
+- **Top 5 Search Results:** Retrieves and displays the five most relevant categories.
+- **Interactive Desktop Interface:** Provides a user-friendly graphical interface built with Tkinter.
+- **Background Processing:** Uses Python threading to perform search operations without intentionally blocking the interface.
 
 ## Technologies Used
 
-- Python
-- Tkinter
-- Pandas
-- txtai
-- Sentence Transformers
-- NumPy
-- SpeechRecognition
-- SoundDevice
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Tkinter | Desktop graphical user interface |
+| Pandas | Dataset loading and processing |
+| txtai | Semantic search and embeddings |
+| Sentence Transformers | Text embedding model |
+| NumPy | Audio data processing |
+| SoundDevice | Voice recording |
+| SpeechRecognition | Speech-to-text conversion |
 
 ## AI Model
 
-`sentence-transformers/all-MiniLM-L6-v2`
+SEARCHNEST uses:
 
-## Installation
+**`sentence-transformers/all-MiniLM-L6-v2`**
 
-1. Clone the repository:
+This model converts text into numerical vector representations (embeddings), allowing the application to retrieve categories based on semantic similarity.
 
-   ```bash
-   git clone https://github.com/Prachiiiiiiii/SEARCHNEST.git
-   ```
+## How It Works
 
-2. Navigate to the project folder:
+1. **Dataset Loading:** Product category information is loaded from `amazon_categories.csv` using Pandas.
+2. **Text Embeddings:** The Sentence Transformers model generates embeddings for category names.
+3. **Indexing:** txtai creates a searchable embedding index.
+4. **Query Processing:** The user's text query is processed by the semantic search engine.
+5. **Similarity Search:** The application retrieves the five most relevant category matches.
+6. **Result Display:** Matching categories are displayed in the Tkinter interface.
 
-   ```bash
-   cd SEARCHNEST
-   ```
+**Voice Search Workflow:**
 
-3. Install the required dependencies:
+1. The user clicks the Voice button.
+2. Audio is recorded using SoundDevice.
+3. SpeechRecognition converts the recorded audio into text using Google Speech Recognition.
+4. The recognised query is passed to the semantic search engine.
+5. Relevant results are displayed.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Project Structure
 
-4. Make sure `amazon_categories.csv` is present in the project folder.
+```text
+SEARCHNEST/
+│
+├── main.py
+├── amazon_categories.csv
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── screenshots/
+    └── searchnest.png
+```
 
-5. Run the application:
+## Installation and Setup
 
-   ```bash
-   python main.py
-   ```
+### Prerequisites
+
+- Python 3.9 or later
+- Internet connection for initial model download and Google Speech Recognition
+- Working microphone for voice search
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Prachiiiiiiii/SEARCHNEST.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd SEARCHNEST
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Application
+
+```bash
+python main.py
+```
+
+The application will launch its desktop interface.
 
 ## Dataset
 
-The application uses `amazon_categories.csv`, which contains category information. The dataset must include the columns `id` and `category_name`.
+SEARCHNEST uses `amazon_categories.csv` as its dataset.
 
-## Voice Search
+The dataset contains product category information and must include the following columns:
 
-Voice input is recorded using SoundDevice and converted into text using Google Speech Recognition. An internet connection is required for speech recognition.
+- `id`
+- `category_name`
+
+The CSV file should be placed in the project directory alongside `main.py`.
 
 ## Future Scope
 
-- Improve search accuracy and performance.
-- Add additional search capabilities.
-- Enhance the user interface.
+- Improve semantic search accuracy and ranking.
+- Add support for larger datasets.
+- Introduce additional search filters.
+- Enhance the graphical user interface.
+- Explore offline voice recognition capabilities.
+
+## Limitations
+
+- Voice recognition requires an active internet connection.
+- Initial execution may take additional time to download the AI model.
+- Search results depend on the available categories in the dataset.
+- Voice search requires a functioning microphone and compatible audio drivers.
 
 ## Author
 
-Prachi Khatri
+**Prachi Khatri**
+
+Computer Engineering Student | Software Development Enthusiast
+
+GitHub: [Prachiiiiiiii](https://github.com/Prachiiiiiiii)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
